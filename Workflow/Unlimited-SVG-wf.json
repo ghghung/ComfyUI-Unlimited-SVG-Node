@@ -1,0 +1,324 @@
+{
+  "id": "11a3b6b1-da98-439c-a469-e11588efe4b5",
+  "revision": 0,
+  "last_node_id": 12,
+  "last_link_id": 11,
+  "nodes": [
+    {
+      "id": 2,
+      "type": "UnlimitedSVGLoader",
+      "pos": [
+        1525.1311367090163,
+        -568.6936313712812
+      ],
+      "size": [
+        292.6119140625,
+        130
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "UNLIMITED_SVG_MODEL",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UnlimitedSVGLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {}
+        }
+      },
+      "widgets_values": [
+        "baidu/Unlimited-SVG",
+        true,
+        "eager",
+        ""
+      ],
+      "widgets_values_named": {
+        "repo_id": "baidu/Unlimited-SVG",
+        "download_if_missing": true,
+        "attn_implementation": "eager",
+        "local_model_dir": ""
+      }
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": [
+        1505.8628397649322,
+        -1047.0231871915419
+      ],
+      "size": [
+        308.3744477670639,
+        391.8388423888907
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.41.0",
+        "ue_properties": {
+          "widget_ue_connectable": {}
+        }
+      },
+      "widgets_values": [
+        "f567dade75a70b399b33c49d95fc510c.jpg",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "f567dade75a70b399b33c49d95fc510c.jpg",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 4,
+      "type": "PreviewImage",
+      "pos": [
+        2262.9919995801906,
+        -635.9563775443878
+      ],
+      "size": [
+        558.8867959402933,
+        390.0203872952201
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.41.0"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 8,
+      "type": "UnlimitedSVGGenerate",
+      "pos": [
+        1865.576262503858,
+        -770.939243326586
+      ],
+      "size": [
+        297.072265625,
+        626
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 9
+        },
+        {
+          "name": "model",
+          "type": "UNLIMITED_SVG_MODEL",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "svg",
+          "shape": 6,
+          "type": "STRING",
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "raw_text",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "preview",
+          "type": "IMAGE",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UnlimitedSVGGenerate"
+      },
+      "widgets_values": [
+        "<image> SVG:",
+        2048,
+        false,
+        127,
+        30000,
+        true,
+        0.6,
+        1,
+        0,
+        1,
+        0,
+        918925638018560,
+        "randomize",
+        true,
+        true,
+        true,
+        1024,
+        true,
+        500,
+        false,
+        "SVG/unlimited_svg",
+        true,
+        "offload_to_cpu"
+      ],
+      "widgets_values_named": {
+        "prompt": "<image> SVG:",
+        "resolution": 2048,
+        "crop_mode": false,
+        "pad_gray": 127,
+        "max_new_tokens": 30000,
+        "do_sample": true,
+        "temperature": 0.6,
+        "top_p": 1,
+        "top_k": 0,
+        "repetition_penalty": 1,
+        "no_repeat_ngram_size": 0,
+        "seed": 918925638018560,
+        "control_after_generate": "randomize",
+        "repair_truncated": true,
+        "validate_xml": true,
+        "render_preview": true,
+        "preview_size": 1024,
+        "crop_to_original_aspect": true,
+        "log_interval": 500,
+        "save_svg": false,
+        "filename_prefix": "SVG/unlimited_svg",
+        "free_comfy_vram": true,
+        "after_run": "offload_to_cpu"
+      }
+    },
+    {
+      "id": 9,
+      "type": "UnlimitedSVGSave",
+      "pos": [
+        2263.534853995301,
+        -1096.1064982064888
+      ],
+      "size": [
+        516.2433168951902,
+        253.02470698099023
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "svg",
+          "type": "STRING",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "file_path",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UnlimitedSVGSave"
+      },
+      "widgets_values": [
+        "SVG/unlimited_svg"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "SVG/unlimited_svg"
+      }
+    }
+  ],
+  "links": [
+    [
+      8,
+      8,
+      0,
+      9,
+      0,
+      "STRING"
+    ],
+    [
+      9,
+      3,
+      0,
+      8,
+      0,
+      "IMAGE"
+    ],
+    [
+      10,
+      8,
+      2,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      11,
+      2,
+      0,
+      8,
+      1,
+      "UNLIMITED_SVG_MODEL"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ue_links": [],
+    "links_added_by_ue": [],
+    "ds": {
+      "scale": 0.6934334949441346,
+      "offset": [
+        -885.6961490232686,
+        1364.583574496025
+      ]
+    },
+    "anomalous_hashes": {},
+    "frontendVersion": "1.59.15"
+  },
+  "version": 0.4
+}
