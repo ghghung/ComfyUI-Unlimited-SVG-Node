@@ -1,0 +1,16 @@
+# Versions pinned to match the official baidu/Unlimited-SVG Transformers example.
+# The model's remote code (DeepSeek-OCR based) is known to break on newer transformers releases.
+# torch / torchvision are NOT listed: ComfyUI already provides a CUDA build.
+transformers==4.46.3
+tokenizers==0.20.3
+accelerate
+einops
+addict
+easydict
+safetensors
+huggingface_hub>=0.24,<1.0
+pillow
+numpy
+# Optional but recommended: renders the SVG into the `preview` IMAGE output
+# (pure wheels, no Cairo / system libraries needed on Windows).
+resvg-py

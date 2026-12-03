@@ -1,0 +1,29 @@
+[project]
+name = "comfyui-unlimited-svg"
+description = "ComfyUI nodes for baidu/Unlimited-SVG: redraw any image as a structured, editable SVG."
+version = "0.1.0"
+license = { file = "LICENSE" }
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "transformers==4.46.3",
+    "tokenizers==0.20.3",
+    "accelerate",
+    "einops",
+    "addict",
+    "easydict",
+    "safetensors",
+    "huggingface_hub>=0.24,<1.0",
+    "pillow",
+    "numpy",
+    "resvg-py",
+]
+
+[project.urls]
+Repository = "https://github.com/YOUR_USERNAME/ComfyUI-Unlimited-SVG"
+"Bug Tracker" = "https://github.com/YOUR_USERNAME/ComfyUI-Unlimited-SVG/issues"
+
+# Only needed if you publish to the Comfy Registry (https://registry.comfy.org).
+[tool.comfy]
+PublisherId = ""
+DisplayName = "Unlimited-SVG"
