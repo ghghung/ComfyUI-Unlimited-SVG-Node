@@ -4,6 +4,8 @@ ComfyUI custom nodes for [**baidu/Unlimited-SVG**](https://huggingface.co/baidu/
 
 > **Unofficial community project.** This repository is not affiliated with or endorsed by Baidu. The model, its weights and its remote code belong to their respective authors (see [Credits and licenses](#credits-and-licenses)).
 
+<img width="1386" height="919" alt="image" src="https://github.com/user-attachments/assets/cee64afc-63b8-406d-92a0-485fb6f8ee69" />
+
 ## Features
 
 - **Three nodes**: model loader, image-to-SVG generator, SVG saver.
